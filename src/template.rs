@@ -1,5 +1,5 @@
 use anyhow::Context;
-use minijinja::{Environment, UndefinedBehavior};
+use minijinja::{Environment, UndefinedBehavior, value::Serde};
 use serde::Serialize;
 use serde_json::Value;
 use std::{collections::BTreeMap, fmt, io, sync::Arc};
@@ -270,7 +270,7 @@ impl NotificationTemplateEngine {
             .get_template(template_name)
             .expect("compiled notification template is present");
         let mut writer = BoundedWriter::new(limit);
-        if let Err(error) = template.render_captured_to(context, &mut writer) {
+        if let Err(error) = template.render_captured_to(Serde(context), &mut writer) {
             if writer.exceeded {
                 return Err(NotificationTemplateError::OutputLimit {
                     receiver: receiver.to_string(),
