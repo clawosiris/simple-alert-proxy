@@ -15,12 +15,35 @@ Run the same checks used by CI before opening a pull request:
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test --locked
+cargo vet --locked
 git diff --check
 ```
 
 For documentation-only changes, `git diff --check` is normally sufficient.
 Also run the relevant config tests when examples change. For workflow changes,
 run `actionlint` when it is available locally.
+
+### Dependency vetting
+
+The `supply-chain` directory is the committed cargo-vet policy. CI uses the
+checksummed cargo-vet 0.10.3 release and runs `cargo vet --locked`, so a
+dependency update must be covered by a local or imported audit, or by an
+explicit exemption.
+
+After changing `Cargo.lock`, run `cargo vet` to see the missing coverage.
+Prefer a reviewed audit or an established peer import. When an audit is not yet
+practical, `cargo vet regenerate exemptions` records the minimal current
+baseline; review that diff as a security decision before committing it.
+
+Refresh peer audit data deliberately with:
+
+```bash
+cargo vet regenerate imports
+cargo vet --locked
+```
+
+Commit `supply-chain/imports.lock` with the reviewed refresh. Initial
+exemptions are bootstrap debt and should shrink as audits become available.
 
 Container changes should also keep this passing:
 

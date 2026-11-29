@@ -118,3 +118,5 @@
 
 - Reviewed all 13 open Dependabot PRs. Fixed the MiniJinja 3 render-context migration, repaired the split CodeQL action update by pinning init/analyze together, grouped future CodeQL Dependabot updates, and stacked the MiniJinja fix branch on the CodeQL repair branch for combined verification.
 - Started converting all 12 remaining open PRs into one linear dependency stack, preserving the CodeQL repair below the MiniJinja migration and layering each remaining dependency update above the prior reviewed head.
+- Started issue #167 on `chore/167-cargo-vet`: bootstrapping a committed cargo-vet policy for the locked Rust graph, adding a pinned CI gate, and documenting dependency-vetting maintenance.
+- Completed issue #167 locally: imported audits from Mozilla, Google, the Bytecode Alliance, and ISRG; recorded exact-version bootstrap exemptions for the remaining graph; added a checksummed cargo-vet 0.10.3 CI gate; and documented maintenance. Verified the locked vet policy, the release-binary checksum/install path, workflow syntax, formatting, 203 Rust tests, Clippy with warnings denied, and diff checks.

@@ -1088,7 +1088,13 @@ it through the unit's `Restart=on-failure` policy.
 cargo fmt --check
 cargo test --locked
 cargo clippy --all-targets -- -D warnings
+cargo vet --locked
 ```
+
+The committed `supply-chain` policy makes dependency review coverage part of
+the pull-request gate. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to update
+the cargo-vet imports or deliberately record a new exemption when the locked
+dependency graph changes.
 
 Black-box tests also exercise the compiled production process and container over
 real HTTP/HTTPS sockets. Run the binary suite with:

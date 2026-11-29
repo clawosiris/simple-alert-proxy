@@ -16,12 +16,33 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    env:
+      CARGO_VET_VERSION: 0.10.3
+      CARGO_VET_SHA256: e83878b80913fbe43629c28768e14ab51f4e86a4ba8f9dd08cc25b8dbc503c19
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - name: Install cargo-vet
+        run: |
+          set -euo pipefail
+          archive="${RUNNER_TEMP}/cargo-vet.tar.xz"
+          release="cargo-vet-x86_64-unknown-linux-gnu"
+          curl \
+            --fail \
+            --location \
+            --proto '=https' \
+            --retry 3 \
+            --tlsv1.2 \
+            --output "${archive}" \
+            "https://github.com/mozilla/cargo-vet/releases/download/v${CARGO_VET_VERSION}/${release}.tar.xz"
+          echo "${CARGO_VET_SHA256}  ${archive}" | sha256sum --check -
+          tar --extract --xz --file "${archive}" --directory "${RUNNER_TEMP}"
+          install -m 0755 "${RUNNER_TEMP}/${release}/cargo-vet" "${HOME}/.cargo/bin/cargo-vet"
+      - name: Verify dependency audit coverage
+        run: cargo vet --locked
       - name: Check formatting
         run: cargo fmt --check
       - name: Clippy
