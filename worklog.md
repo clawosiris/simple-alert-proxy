@@ -117,3 +117,4 @@
 2026-11-29
 
 - Reviewed all 13 open Dependabot PRs. Fixed the MiniJinja 3 render-context migration, repaired the split CodeQL action update by pinning init/analyze together, grouped future CodeQL Dependabot updates, and stacked the MiniJinja fix branch on the CodeQL repair branch for combined verification.
+- Started converting all 12 remaining open PRs into one linear dependency stack, preserving the CodeQL repair below the MiniJinja migration and layering each remaining dependency update above the prior reviewed head.
